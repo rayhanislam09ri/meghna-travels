@@ -283,3 +283,25 @@ document.addEventListener("DOMContentLoaded", function () {
     success.scrollIntoView({ behavior: "smooth", block: "center" });
   });
 });
+
+/* ---------- contact form ---------- */
+document.addEventListener("DOMContentLoaded", function () {
+  document.getElementById("contactForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = document.getElementById("cName").value.trim();
+    var contact = document.getElementById("cContact").value.trim();
+    var message = document.getElementById("cMessage").value.trim();
+    var err = document.getElementById("contactError");
+    if (name.length < 3) { err.textContent = "Please write your name."; err.hidden = false; return; }
+    if (contact.length < 6) { err.textContent = "Please write a mobile number or email we can reply to."; err.hidden = false; return; }
+    if (message.length < 8) { err.textContent = "Please write a little more in your message."; err.hidden = false; return; }
+    err.hidden = true;
+    var all = MT.store.get("meghna_messages", []);
+    all.unshift({ id: "MSG-" + Date.now().toString(36).toUpperCase().slice(-6),
+      name: name, contact: contact, message: message, read: false,
+      createdAt: new Date().toISOString() });
+    MT.store.set("meghna_messages", all);
+    document.getElementById("contactOk").hidden = false;
+    this.reset();
+  });
+});
