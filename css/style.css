@@ -222,3 +222,20 @@ body.modal-open{overflow:hidden}
 .form-error{background:#fdecea;border:1px solid #f5c6c0;color:var(--bad);border-radius:11px;padding:.7rem 1rem;margin-bottom:1rem;font-weight:500}
 .booking-success{margin-top:1.1rem;background:#e8f6ee;border:1.5px solid #a7dcbc;color:#14532d;border-radius:14px;padding:1.05rem 1.15rem}
 .booking-success strong{font-size:1.12rem}
+
+/* ---------- reviews ---------- */
+.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-bottom:2.6rem}
+.review-card{background:#fff;border:1px solid var(--line-soft);border-radius:22px;padding:1.7rem;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:.9rem;transition:transform .25s ease,box-shadow .25s ease}
+.review-card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.stars{color:var(--amber);letter-spacing:.18em;font-size:1.05rem}
+.review-card blockquote{color:var(--ink-2);font-size:1.02rem;flex:1}
+.review-card figcaption{display:flex;align-items:center;gap:.8rem}
+.review-card figcaption strong{display:block;color:var(--teal-deep);line-height:1.25}
+.review-card figcaption small{color:var(--muted)}
+.avatar{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;flex-shrink:0}
+.av-1{background:linear-gradient(135deg,#e0684b,#c94f30)}
+.av-2{background:linear-gradient(135deg,#14919b,#0e5a5a)}
+.av-3{background:linear-gradient(135deg,#e9a23b,#c97f16)}
+.cta-band{background:linear-gradient(120deg,var(--teal-deep),var(--teal) 60%,var(--teal-bright));border-radius:26px;padding:2.4rem 2.6rem;display:flex;align-items:center;justify-content:space-between;gap:2rem;color:#e6f4f4;box-shadow:var(--shadow)}
+.cta-band h3{font-family:var(--font-display);font-size:1.8rem;color:#fff;margin-bottom:.35rem}
+.cta-band p{max-width:560px}
