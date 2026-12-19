@@ -381,3 +381,15 @@ body.modal-open{overflow:hidden}
 .newsletter-form input{padding:12px 16px;border-radius:999px;border:none;min-width:240px;font:inherit}
 .newsletter-ok{width:100%;color:#f4c46a;font-weight:600}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* accessibility + print polish */
+:focus-visible{outline:3px solid #e9a23b;outline-offset:2px}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
+  .reveal{opacity:1 !important;transform:none !important}
+}
+@media print{
+  .topbar,.site-header,.chat-widget,.to-top,.newsletter,.filter-bar{display:none !important}
+  body{background:#fff}
+  .pkg-card,.season-card{box-shadow:none;border:1px solid #ccc;break-inside:avoid}
+}
