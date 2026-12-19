@@ -1,0 +1,10 @@
+{
+  "name": "Meghna Travels",
+  "short_name": "Meghna Travels",
+  "description": "Tour packages across Bangladesh with online booking",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#083f42",
+  "theme_color": "#083f42",
+  "icons": [{"src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%23083f42'/%3E%3Cpath d='M24 7l3 9.6L37 20l-10 3.4L24 33l-3-9.6L11 20l10-3.4z' fill='%23e9a23b'/%3E%3C/svg%3E", "sizes": "any", "type": "image/svg+xml"}]
+}
