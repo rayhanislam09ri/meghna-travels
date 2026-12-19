@@ -5,9 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Meghna Travels — Tour Packages Across Bangladesh</title>
 <meta name="description" content="Meghna Travels, Savar, Dhaka. Cox's Bazar, Sajek, Saint Martin, Sundarbans and Sylhet tour packages with online booking, honest prices and friendly guides.">
+<meta name="theme-color" content="#083f42">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Meghna Travels — Tour Packages Across Bangladesh">
+<meta property="og:description" content="Cox's Bazar, Sajek, Saint Martin, Sundarbans and Sylhet tour packages with online booking and honest prices.">
+<meta property="og:locale" content="en_BD">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Meghna Travels — Tour Packages Across Bangladesh">
+<meta name="twitter:description" content="Book Cox's Bazar, Sajek, Saint Martin and more tours online. Honest prices, family friendly.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%23083f42'/%3E%3Cpath d='M24 7l3 9.6L37 20l-10 3.4L24 33l-3-9.6L11 20l10-3.4z' fill='%23e9a23b'/%3E%3Cpath d='M6 38c5-2.4 9-2.4 14 0s9 2.4 14 0 6-1.6 8-.8v4.8H6z' fill='%2314919b'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TravelAgency","name":"Meghna Travels","description":"Tour packages across Bangladesh: Cox's Bazar, Sajek, Saint Martin, Sundarbans, Sylhet.","url":"https://rayhanislam09ri.github.io/meghna-travels/","address":{"@type":"PostalAddress","addressLocality":"Savar","addressRegion":"Dhaka","postalCode":"1340","addressCountry":"BD"},"openingHours":"Mo-Su 08:00-22:00","priceRange":"BDT 6,499-25,000"}
+</script>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -164,11 +176,199 @@
     <p class="empty-state" id="pkgEmpty" hidden>No package matches your search. Try a different destination or clear the filters.</p>
   </div>
 </section>
-<!-- SECTIONS -->
+<div class="modal-backdrop" id="pkgModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" id="modalClose" aria-label="Close details">&times;</button>
+    <div class="modal-art" id="modalArt"></div>
+    <div class="modal-body">
+      <span class="pkg-place" id="modalPlace"></span>
+      <h3 id="modalTitle"></h3>
+      <p class="modal-meta" id="modalMeta"></p>
+      <p id="modalDesc"></p>
+      <h4>Day by day</h4>
+      <ol class="modal-days" id="modalDays"></ol>
+      <h4>What's included</h4>
+      <ul class="modal-includes" id="modalIncludes"></ul>
+      <div class="modal-foot">
+        <div class="pkg-price"><small>Per person</small><strong id="modalPrice"></strong></div>
+        <button class="btn btn-primary" type="button" id="modalBook">Book This Package</button>
+      </div>
+    </div>
+  </div>
+</div>
+<section class="section section-sand" id="booking">
+  <div class="wrap booking-grid">
+    <div class="booking-copy reveal">
+      <span class="eyebrow">Online Booking</span>
+      <h2>Book in two minutes,<br>pay a small advance</h2>
+      <p>Fill the form and get an instant booking ID. Our team calls you within 2 working hours to confirm seats, then you pay only 30% advance — the rest on tour day.</p>
+      <ol class="steps">
+        <li><strong>1. Choose package &amp; date</strong><span>Pick any package and your travel date.</span></li>
+        <li><strong>2. Get booking ID</strong><span>Instant ID on screen — save or screenshot it.</span></li>
+        <li><strong>3. Confirmation call</strong><span>We confirm seats and advance payment details.</span></li>
+        <li><strong>4. Travel happy</strong><span>Meet at the departure point; we handle the rest.</span></li>
+      </ol>
+    </div>
+    <form class="booking-card reveal" id="bookingForm" novalidate>
+      <h3>Reserve your seats</h3>
+      <label class="field"><span>Tour package *</span>
+        <select id="bPackage" required></select>
+      </label>
+      <div class="field-row">
+        <label class="field"><span>Travel date *</span>
+          <input type="date" id="bDate" required>
+        </label>
+        <label class="field"><span>Persons *</span>
+          <input type="number" id="bPersons" min="1" max="50" value="2" required>
+        </label>
+      </div>
+      <label class="field"><span>Your name *</span>
+        <input type="text" id="bName" placeholder="e.g. Rahim Uddin" autocomplete="name" required>
+      </label>
+      <label class="field"><span>Mobile number *</span>
+        <input type="tel" id="bPhone" placeholder="01XXXXXXXXX" autocomplete="tel" required>
+      </label>
+      <label class="field"><span>Note (optional)</span>
+        <textarea id="bNote" rows="2" placeholder="Child seat, vegetarian food, pickup from Savar..."></textarea>
+      </label>
+      <div class="booking-total" id="bookingTotal" aria-live="polite"></div>
+      <p class="form-error" id="bookingError" role="alert" hidden></p>
+      <button class="btn btn-primary btn-block" type="submit">Confirm Booking Request</button>
+      <div class="booking-success" id="bookingSuccess" hidden></div>
+    </form>
+  </div>
+</section>
+<section class="section" id="reviews">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Traveller Reviews</span>
+      <h2>Families who travelled with us</h2>
+      <p>Real words from recent tours — most of our guests come back with friends the next season.</p>
+    </div>
+    <div class="review-grid">
+      <figure class="review-card reveal">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <blockquote>"Sajek tour ta chilo ekdom perfect. Cottage theke cloud dekha, guide vaiya onek helpful. Baccha niyeo kono jhamela hoy nai."</blockquote>
+        <figcaption><span class="avatar av-1">SR</span><span><strong>Sharmin Rahman</strong><small>Sajek · Family tour</small></span></figcaption>
+      </figure>
+      <figure class="review-card reveal">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <blockquote>"Cox's Bazar package e ja ja bola chilo shob peyechhi. Hotel sea-view, khabar valo, ar price onno agency theke kom chilo."</blockquote>
+        <figcaption><span class="avatar av-2">TH</span><span><strong>Tanvir Hasan</strong><small>Cox's Bazar · Couple tour</small></span></figcaption>
+      </figure>
+      <figure class="review-card reveal">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <blockquote>"Office er 28 jon niye Sundarbans gelam. Launch, khabar, safety — shob professional. Next year abar jabo inshaAllah."</blockquote>
+        <figcaption><span class="avatar av-3">MA</span><span><strong>Md. Ariful Islam</strong><small>Sundarbans · Corporate group</small></span></figcaption>
+      </figure>
+    </div>
+    <div class="cta-band reveal">
+      <div>
+        <h3>Group, office or family tour?</h3>
+        <p>Tell us your date and group size — we will design a custom plan within one working day.</p>
+      </div>
+      <a class="btn btn-light" href="#contact">Request Custom Tour</a>
+    </div>
+  </div>
+</section>
+<section class="section section-sand" id="faq">
+  <div class="wrap faq-grid">
+    <div class="reveal">
+      <span class="eyebrow">FAQ</span>
+      <h2 class="faq-title">Questions travellers ask us</h2>
+      <div class="faq-list">
+        <details class="faq-item"><summary>How do I confirm my booking?</summary><p>Book online to get a booking ID. We call you within 2 working hours, then you pay 30% advance by mobile banking or bank transfer to lock your seats. The rest is due on tour day.</p></details>
+        <details class="faq-item"><summary>Where do tours start from?</summary><p>Most tours depart from Dhaka (Sayedabad / Arambagh) with a Savar pickup point near Bank Colony on request. Exact reporting time is sent after confirmation.</p></details>
+        <details class="faq-item"><summary>Can children join? Any discount?</summary><p>Yes, family tours are our speciality. Children under 5 travel free on a parent's lap; ages 5–10 get 40% off the package price.</p></details>
+        <details class="faq-item"><summary>What if I need to cancel?</summary><p>Cancel 7+ days before the tour for a full advance refund. Within 7 days, your advance moves to any future tour date — no money lost.</p></details>
+        <details class="faq-item"><summary>Do you arrange custom or corporate tours?</summary><p>Yes — office trips, study tours, honeymoon and large family groups. Send the contact form with date and group size and we reply with a custom plan within one working day.</p></details>
+      </div>
+    </div>
+    <div class="reveal" id="contact">
+      <span class="eyebrow">Contact</span>
+      <h2 class="faq-title">Talk to our team</h2>
+      <ul class="contact-list">
+        <li><strong>Office</strong><span>Bank Colony, Savar, Dhaka 1340</span></li>
+        <li><strong>Hotline</strong><span id="contactHotline">+880 1700-000000 (8am–10pm)</span></li>
+        <li><strong>Email</strong><span>hello@meghnatravels.example</span></li>
+      </ul>
+      <form class="contact-card" id="contactForm" novalidate>
+        <label class="field"><span>Your name *</span><input type="text" id="cName" autocomplete="name" required></label>
+        <label class="field"><span>Mobile / email *</span><input type="text" id="cContact" required></label>
+        <label class="field"><span>Message *</span><textarea id="cMessage" rows="3" placeholder="Which tour, which date, how many people?" required></textarea></label>
+        <p class="form-error" id="contactError" role="alert" hidden></p>
+        <button class="btn btn-teal btn-block" type="submit">Send Message</button>
+        <p class="contact-ok" id="contactOk" hidden>Message received! We will reply within one working day.</p>
+      </form>
+    </div>
+  </div>
+</section>
 </main>
 
-<!-- FOOTER -->
-<!-- CHATBOT -->
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="#">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M4 34c6-3 10-3 16 0s10 3 16 0 6-2 8-1v9H4z" fill="currentColor" opacity=".35"/><path d="M24 4l3.2 10.4L38 18l-10.8 3.6L24 32l-3.2-10.4L10 18l10.8-3.6z" fill="currentColor"/></svg></span>
+        <span class="brand-text">Meghna<em>Travels</em></span>
+      </a>
+      <p>Honest-priced tours across Bangladesh from Savar, Dhaka — family, group and corporate trips since 2020.</p>
+      <a class="btn btn-primary footer-admin" href="admin.html">Admin Panel</a>
+    </div>
+    <nav class="footer-col" aria-label="Quick links">
+      <h4>Explore</h4>
+      <a href="#packages">Tour Packages</a>
+      <a href="#destinations">Destinations</a>
+      <a href="#booking">Book Online</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <nav class="footer-col" aria-label="Popular packages">
+      <h4>Popular Tours</h4>
+      <a href="#packages">Cox's Bazar Sea Escape</a>
+      <a href="#packages">Sajek Cloud Valley</a>
+      <a href="#packages">Saint Martin Coral Island</a>
+      <a href="#packages">Sundarbans Safari</a>
+      <a href="#packages">Bandarban Nilgiri</a>
+    </nav>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>Bank Colony, Savar,<br>Dhaka 1340</p>
+      <p id="footerHotline">+880 1700-000000</p>
+      <p>hello@meghnatravels.example</p>
+      <p>Open daily 8am – 10pm</p>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© <span id="yearNow">2026</span> Meghna Travels. All rights reserved.</p>
+    <p>Travel safe, travel happy.</p>
+  </div>
+</footer>
+<div class="chat-widget">
+  <section class="chat-panel" id="chatPanel" aria-label="AI Assistant chat" hidden>
+    <header class="chat-head">
+      <span class="chat-avatar" aria-hidden="true">M</span>
+      <div>
+        <strong>AI Assistant</strong>
+        <small><span class="chat-dot"></span> Online · Bangla + English</small>
+      </div>
+      <button class="chat-close" id="chatClose" aria-label="Close chat">&times;</button>
+    </header>
+    <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
+    <div class="chat-quick" id="chatQuick"></div>
+    <form class="chat-form" id="chatForm">
+      <input type="text" id="chatInput" placeholder="Ask about packages, price, booking..." autocomplete="off" aria-label="Type your question">
+      <button type="submit" aria-label="Send message">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20v-6l8-2-8-2V4l19 8z"/></svg>
+      </button>
+    </form>
+  </section>
+  <button class="chat-fab" id="chatFab" aria-label="Open AI Assistant chat" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg>
+    <span>Chat</span>
+  </button>
+</div>
+<script src="js/data.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
