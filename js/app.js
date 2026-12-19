@@ -457,3 +457,19 @@ document.addEventListener("click", function (e) {
   btn.textContent = i === -1 ? "\u2764" : "\u2661";
   btn.setAttribute("aria-pressed", i === -1 ? "true" : "false");
 });
+
+/* ---------- newsletter signup ---------- */
+document.addEventListener("DOMContentLoaded", function () {
+  var form = document.getElementById("newsletterForm");
+  if (!form) return;
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var email = document.getElementById("nlEmail").value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { document.getElementById("nlEmail").focus(); return; }
+    var list = MT.store.get("meghna_newsletter", []);
+    if (list.indexOf(email) === -1) list.push(email);
+    MT.store.set("meghna_newsletter", list);
+    document.getElementById("newsletterOk").hidden = false;
+    form.reset();
+  });
+});
