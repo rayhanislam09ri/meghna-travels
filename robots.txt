@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rayhanislam09ri.github.io/meghna-travels/sitemap.xml
