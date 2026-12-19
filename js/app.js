@@ -69,7 +69,8 @@ MT.renderPackages = function (list) {
     return '<article class="pkg-card reveal in">' +
       '<div class="pkg-art">' + MT.artwork(p) +
         (p.badge ? '<span class="pkg-badge">' + MT.esc(p.badge) + "</span>" : "") +
-        '<span class="pkg-days">' + p.days + " Days / " + p.nights + " Nights</span></div>" +
+        '<span class="pkg-days">' + p.days + " Days / " + p.nights + " Nights</span>" +
+        '<button class="fav-btn" type="button" data-fav="' + MT.esc(p.id) + '" aria-label="Save ' + MT.esc(p.name) + ' to favourites" aria-pressed="' + (MT.favourites().indexOf(p.id) !== -1) + '">' + (MT.favourites().indexOf(p.id) !== -1 ? "\u2764" : "\u2661") + "</button></div>" +
       '<div class="pkg-body">' +
         '<span class="pkg-place">' + MT.esc(p.place) + "</span>" +
         '<h3 class="pkg-name">' + MT.esc(p.name) + "</h3>" +
@@ -441,4 +442,18 @@ document.addEventListener("DOMContentLoaded", function () {
   if (!btn) return;
   window.addEventListener("scroll", function () { btn.hidden = window.scrollY < 600; }, { passive: true });
   btn.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+});
+
+/* ---------- favourite packages ---------- */
+MT.favourites = function () { return MT.store.get("meghna_favourites", []); };
+document.addEventListener("click", function (e) {
+  var btn = e.target.closest ? e.target.closest("[data-fav]") : null;
+  if (!btn) return;
+  var id = btn.getAttribute("data-fav");
+  var favs = MT.favourites();
+  var i = favs.indexOf(id);
+  if (i === -1) favs.push(id); else favs.splice(i, 1);
+  MT.store.set("meghna_favourites", favs);
+  btn.textContent = i === -1 ? "\u2764" : "\u2661";
+  btn.setAttribute("aria-pressed", i === -1 ? "true" : "false");
 });
