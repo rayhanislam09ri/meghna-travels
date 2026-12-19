@@ -27,7 +27,53 @@
 
 /* ---------- package data + catalogue ---------- */
 window.MT = window.MT || {};
-/* default packages live in js/data.js (shared with admin panel) */
+MT.DEFAULT_PACKAGES = [
+  { id:"coxs-bazar", name:"Cox's Bazar Sea Escape", place:"Cox's Bazar", type:"beach", days:3, nights:2, price:8499, oldPrice:10500, rating:4.9, reviews:412, group:"2–40 people", badge:"Best Seller",
+    desc:"Sunrise at Laboni beach, Himchari hills, Inani coral beach and a sunset cruise — with a sea-view hotel on Kolatoli road.",
+    includes:["AC bus Dhaka–Cox's Bazar","2 nights sea-view hotel","6 meals","Himchari + Inani tour","Local guide"],
+    highlights:["Day 1: Arrive, beach evening, seafood dinner","Day 2: Himchari, Inani, Burmese market","Day 3: Sunrise, free time, return bus"],
+    sky:["#f9d976","#f39f5a"], land:"#0e5a5a" },
+  { id:"sajek", name:"Sajek Cloud Valley", place:"Sajek", type:"hill", days:2, nights:1, price:6499, oldPrice:7800, rating:4.8, reviews:356, group:"2–30 people", badge:"Winter Offer",
+    desc:"Wake up above the clouds in a hilltop cottage, ride the famous chander gari and watch the sun set over the Lushai hills.",
+    includes:["Bus + chander gari","1 night hill cottage","4 meals","Konglak hill trek","Guide + entry fees"],
+    highlights:["Day 1: Khagrachari, chander gari to Sajek, sunset point","Day 2: Cloud sunrise, Konglak, return"],
+    sky:["#cfe8d8","#7fb069"], land:"#386641" },
+  { id:"saint-martin", name:"Saint Martin Coral Island", place:"Saint Martin", type:"island", days:3, nights:2, price:9999, oldPrice:12000, rating:4.9, reviews:289, group:"2–36 people", badge:"",
+    desc:"Bangladesh's only coral island — crystal water, Chera Dwip boat trip, beach BBQ and starry nights away from the city.",
+    includes:["Bus + ship ticket","2 nights beach resort","7 meals + BBQ night","Chera Dwip boat","Guide"],
+    highlights:["Day 1: Teknaf ship, island check-in, west beach","Day 2: Chera Dwip, snorkelling point, BBQ","Day 3: Sunrise, return ship + bus"],
+    sky:["#a8dadc","#48cae4"], land:"#0077b6" },
+  { id:"sundarbans", name:"Sundarbans Mangrove Safari", place:"Sundarbans", type:"forest", days:3, nights:2, price:12499, oldPrice:14500, rating:4.8, reviews:198, group:"10–45 people", badge:"Adventure",
+    desc:"Cruise the world's largest mangrove forest — Kotka watch tower, Jamtola beach, deer and crocodile spotting with forest guards.",
+    includes:["Launch cabin (shared)","All meals on board","Forest permission + guards","Kotka + Kochikhali tour","Guide"],
+    highlights:["Day 1: Khulna boarding, cruise to Kochikhali","Day 2: Kotka, Jamtola beach, canal safari","Day 3: Harbaria, return to Khulna"],
+    sky:["#d8f3dc","#40916c"], land:"#1b4332" },
+  { id:"sylhet", name:"Sylhet Jaflong & Ratargul", place:"Sylhet", type:"forest", days:2, nights:1, price:5999, oldPrice:7200, rating:4.7, reviews:264, group:"2–40 people", badge:"",
+    desc:"Stone-clear rivers of Jaflong, the swamp forest of Ratargul by boat, Lalakhal blue water and seven-colour tea.",
+    includes:["AC bus / train option","1 night hotel","4 meals","Boat rides","Guide + entries"],
+    highlights:["Day 1: Ratargul boat, Lalakhal, tea garden","Day 2: Jaflong, Tamabil, return"],
+    sky:["#fef9c3","#a3b18a"], land:"#588157" },
+  { id:"rangamati", name:"Rangamati Kaptai Lake", place:"Rangamati", type:"hill", days:2, nights:1, price:5499, oldPrice:6600, rating:4.7, reviews:176, group:"2–32 people", badge:"",
+    desc:"Boat across emerald Kaptai Lake to Shuvolong waterfall, hanging bridge and tribal weaving villages.",
+    includes:["AC bus","1 night lake-view hotel","4 meals","Lake boat tour","Guide"],
+    highlights:["Day 1: Hanging bridge, lake cruise, Shuvolong","Day 2: Rajban Bihar, weaving village, return"],
+    sky:["#bae6fd","#38bdf8"], land:"#0369a1" },
+  { id:"bandarban", name:"Bandarban Nilgiri Heights", place:"Bandarban", type:"hill", days:3, nights:2, price:10499, oldPrice:12800, rating:4.9, reviews:231, group:"2–28 people", badge:"Premium",
+    desc:"Nilgiri's sea of clouds, Nilachal, Meghla and the golden temple — the best of Bandarban at a relaxed family pace.",
+    includes:["AC bus + jeep","2 nights hotel","7 meals","All entry fees","Guide"],
+    highlights:["Day 1: Nilachal, Meghla, golden temple","Day 2: Nilgiri sunrise, Chimbuk","Day 3: Sangu river, return"],
+    sky:["#e0c3fc","#8e7cc3"], land:"#3d348b" },
+  { id:"kuakata", name:"Kuakata Sunrise–Sunset", place:"Kuakata", type:"beach", days:2, nights:1, price:4999, oldPrice:6000, rating:4.6, reviews:143, group:"2–40 people", badge:"Budget Pick",
+    desc:"The daughter of the sea — watch sunrise and sunset from the same beach, visit Fatrar Char and the Rakhine village.",
+    includes:["AC bus","1 night hotel","4 meals","Fatrar Char boat","Guide"],
+    highlights:["Day 1: Beach sunset, Rakhine village","Day 2: Sunrise, Fatrar Char, return"],
+    sky:["#fde68a","#f59e0b"], land:"#0f766e" },
+  { id:"sreemangal", name:"Sreemangal Tea Country", place:"Sylhet", type:"forest", days:2, nights:1, price:5799, oldPrice:6900, rating:4.8, reviews:205, group:"2–36 people", badge:"",
+    desc:"Endless tea gardens, Lawachara rainforest, Madhabpur Lake and the famous seven-layer tea — slow, green and peaceful.",
+    includes:["Train / AC bus","1 night eco resort","4 meals","Lawachara guide","Entries"],
+    highlights:["Day 1: Tea gardens, Madhabpur Lake","Day 2: Lawachara forest, seven-layer tea, return"],
+    sky:["#dcfce7","#86efac"], land:"#166534" }
+];
 MT.store = {
   get: function (key, fallback) {
     try { var v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }
@@ -69,8 +115,7 @@ MT.renderPackages = function (list) {
     return '<article class="pkg-card reveal in">' +
       '<div class="pkg-art">' + MT.artwork(p) +
         (p.badge ? '<span class="pkg-badge">' + MT.esc(p.badge) + "</span>" : "") +
-        '<span class="pkg-days">' + p.days + " Days / " + p.nights + " Nights</span>" +
-        '<button class="fav-btn" type="button" data-fav="' + MT.esc(p.id) + '" aria-label="Save ' + MT.esc(p.name) + ' to favourites" aria-pressed="' + (MT.favourites().indexOf(p.id) !== -1) + '">' + (MT.favourites().indexOf(p.id) !== -1 ? "\u2764" : "\u2661") + "</button></div>" +
+        '<span class="pkg-days">' + p.days + " Days / " + p.nights + " Nights</span></div>" +
       '<div class="pkg-body">' +
         '<span class="pkg-place">' + MT.esc(p.place) + "</span>" +
         '<h3 class="pkg-name">' + MT.esc(p.name) + "</h3>" +
@@ -165,311 +210,5 @@ document.addEventListener("DOMContentLoaded", function () {
   });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && !document.getElementById("pkgModal").hidden) MT.closePackage();
-  });
-});
-
-/* ---------- online booking ---------- */
-MT.fillBookingPackages = function (selectedId) {
-  var sel = document.getElementById("bPackage");
-  sel.innerHTML = MT.packages().map(function (p) {
-    return '<option value="' + MT.esc(p.id) + '">' + MT.esc(p.name) + " — " + MT.money(p.price) + "/person</option>";
-  }).join("");
-  if (selectedId) sel.value = selectedId;
-  MT.updateBookingTotal();
-};
-MT.selectedPackage = function () {
-  var id = document.getElementById("bPackage").value;
-  return MT.packages().filter(function (p) { return p.id === id; })[0];
-};
-MT.updateBookingTotal = function () {
-  var p = MT.selectedPackage();
-  var persons = Math.max(1, Number(document.getElementById("bPersons").value || 1));
-  if (!p) return;
-  document.getElementById("bookingTotal").innerHTML =
-    "Total for " + persons + (persons === 1 ? " person" : " persons") + ": <strong>" +
-    MT.money(p.price * persons) + "</strong> · Advance (30%): " + MT.money(Math.round(p.price * persons * 0.3));
-};
-document.addEventListener("DOMContentLoaded", function () {
-  var dateEl = document.getElementById("bDate");
-  dateEl.min = new Date().toISOString().slice(0, 10);
-  MT.fillBookingPackages();
-  ["bPackage", "bPersons"].forEach(function (id) {
-    document.getElementById(id).addEventListener("input", MT.updateBookingTotal);
-    document.getElementById(id).addEventListener("change", MT.updateBookingTotal);
-  });
-  document.getElementById("modalBook").addEventListener("click", function () {
-    if (MT.currentPackage) MT.fillBookingPackages(MT.currentPackage.id);
-    MT.closePackage();
-    document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
-  });
-  document.getElementById("bookingForm").addEventListener("submit", function (e) {
-    e.preventDefault();
-    var p = MT.selectedPackage();
-    var name = document.getElementById("bName").value.trim();
-    var phone = document.getElementById("bPhone").value.trim();
-    var date = dateEl.value;
-    var persons = Number(document.getElementById("bPersons").value);
-    var err = document.getElementById("bookingError");
-    var success = document.getElementById("bookingSuccess");
-    function fail(msg) { err.textContent = msg; err.hidden = false; success.hidden = true; }
-    if (!p) return fail("Please choose a tour package.");
-    if (!date) return fail("Please choose your travel date.");
-    if (date < dateEl.min) return fail("Travel date cannot be in the past.");
-    if (!persons || persons < 1 || persons > 50) return fail("Persons must be between 1 and 50.");
-    if (name.length < 3) return fail("Please write your full name.");
-    if (!/^01[3-9]\d{8}$/.test(phone.replace(/[\s-]/g, ""))) return fail("Please write a valid Bangladeshi mobile number (01XXXXXXXXX).");
-    err.hidden = true;
-    var booking = {
-      id: "MT-" + Date.now().toString(36).toUpperCase().slice(-6),
-      packageId: p.id, packageName: p.name, date: date, persons: persons,
-      name: name, phone: phone,
-      note: document.getElementById("bNote").value.trim(),
-      total: p.price * persons, status: "Pending",
-      createdAt: new Date().toISOString()
-    };
-    var all = MT.store.get("meghna_bookings", []);
-    all.unshift(booking);
-    MT.store.set("meghna_bookings", all);
-    success.innerHTML = "<strong>Booking request received!</strong><br>Your booking ID: <strong>" +
-      booking.id + "</strong><br>" + MT.esc(p.name) + " · " + date + " · " + persons +
-      " persons · Total " + MT.money(booking.total) +
-      "<br>We will call " + MT.esc(phone) + " within 2 working hours to confirm.";
-    success.hidden = false;
-    success.scrollIntoView({ behavior: "smooth", block: "center" });
-  });
-});
-
-/* ---------- contact form ---------- */
-document.addEventListener("DOMContentLoaded", function () {
-  document.getElementById("contactForm").addEventListener("submit", function (e) {
-    e.preventDefault();
-    var name = document.getElementById("cName").value.trim();
-    var contact = document.getElementById("cContact").value.trim();
-    var message = document.getElementById("cMessage").value.trim();
-    var err = document.getElementById("contactError");
-    if (name.length < 3) { err.textContent = "Please write your name."; err.hidden = false; return; }
-    if (contact.length < 6) { err.textContent = "Please write a mobile number or email we can reply to."; err.hidden = false; return; }
-    if (message.length < 8) { err.textContent = "Please write a little more in your message."; err.hidden = false; return; }
-    err.hidden = true;
-    var all = MT.store.get("meghna_messages", []);
-    all.unshift({ id: "MSG-" + Date.now().toString(36).toUpperCase().slice(-6),
-      name: name, contact: contact, message: message, read: false,
-      createdAt: new Date().toISOString() });
-    MT.store.set("meghna_messages", all);
-    document.getElementById("contactOk").hidden = false;
-    this.reset();
-  });
-});
-
-/* ---------- footer year ---------- */
-document.addEventListener("DOMContentLoaded", function () {
-  document.getElementById("yearNow").textContent = new Date().getFullYear();
-});
-
-/* ---------- chatbot shell (open/close) ---------- */
-document.addEventListener("DOMContentLoaded", function () {
-  var panel = document.getElementById("chatPanel");
-  var fab = document.getElementById("chatFab");
-  function toggle(open) {
-    panel.hidden = !open;
-    fab.setAttribute("aria-expanded", open ? "true" : "false");
-    if (open) {
-      if (MT.chatInit) MT.chatInit();
-      document.getElementById("chatInput").focus();
-    }
-  }
-  fab.addEventListener("click", function () { toggle(panel.hidden); });
-  document.getElementById("chatClose").addEventListener("click", function () { toggle(false); });
-});
-
-/* ---------- AI Assistant answers (Bangla + English, site data) ---------- */
-MT.chatAnswer = function (raw) {
-  var q = " " + String(raw || "").toLowerCase().trim() + " ";
-  var pkgs = MT.packages();
-  var settings = MT.store.get("meghna_settings", {});
-  var hotline = settings.hotline || "+880 1700-000000";
-  function has() {
-    for (var i = 0; i < arguments.length; i++) if (q.indexOf(arguments[i]) !== -1) return true;
-    return false;
-  }
-  /* specific destination */
-  for (var i = 0; i < pkgs.length; i++) {
-    var p = pkgs[i];
-    var keys = [p.place.toLowerCase(), p.id.replace(/-/g, " ")];
-    if (p.id === "coxs-bazar") keys.push("cox", "কক্সবাজার", "কক্স");
-    if (p.id === "sajek") keys.push("সাজেক");
-    if (p.id === "saint-martin") keys.push("saint", "martin", "সেন্টমার্টিন", "সেন্ট মার্টিন");
-    if (p.id === "sundarbans") keys.push("সুন্দরবন");
-    if (p.id === "sylhet") keys.push("সিলেট", "jaflong", "জাফলং", "ratargul");
-    if (p.id === "bandarban") keys.push("বান্দরবান", "nilgiri", "নীলগিরি");
-    if (p.id === "rangamati") keys.push("রাঙ্গামাটি", "kaptai", "কাপ্তাই");
-    if (p.id === "kuakata") keys.push("কুয়াকাটা");
-    if (p.id === "sreemangal") keys.push("শ্রীমঙ্গল", "sreemangal", "tea", "চা বাগান");
-    for (var k = 0; k < keys.length; k++) {
-      if (q.indexOf(keys[k]) !== -1) {
-        return p.name + " — " + p.days + " days / " + p.nights + " nights, " + MT.money(p.price) +
-          " per person (★ " + Number(p.rating).toFixed(1) + ").\n" + p.desc +
-          "\nIncluded: " + (p.includes || []).join(", ") +
-          ".\nBook from the Booking section below, or tap 'View Details' on the package card.";
-      }
-    }
-  }
-  if (has("hello", "hi ", "hey", "আসসালামু", "হ্যালো", "salam")) {
-    return "আসসালামু আলাইকুম! আমি Meghna Travels-এর AI Assistant. Package, দাম, booking বা যেকোনো tour সম্পর্কে জিজ্ঞেস করুন — Bangla বা English, যেটা সুবিধা।";
-  }
-  if (has("price", "cost", "দাম", "কত টাকা", "koto", "budget", "cheap", "সস্তা", "কম দাম")) {
-    var sorted = pkgs.slice().sort(function (a, b) { return a.price - b.price; });
-    return "আমাদের package গুলো জনপ্রতি " + MT.money(sorted[0].price) + " থেকে " +
-      MT.money(sorted[sorted.length - 1].price) + " পর্যন্ত:\n" +
-      sorted.map(function (x) { return "• " + x.name + " — " + MT.money(x.price); }).join("\n") +
-      "\nসব দামে transport, hotel, guide আর listed খাবার included.";
-  }
-  if (has("package", "tour", "প্যাকেজ", "ট্যুর", "destination", "কোথায়", "list", "সব")) {
-    return "আমাদের " + pkgs.length + "টি package:\n" +
-      pkgs.map(function (x) { return "• " + x.name + " (" + x.days + " days) — " + MT.money(x.price); }).join("\n") +
-      "\nকোনো একটির নাম লিখলেই বিস্তারিত বলছি।";
-  }
-  if (has("book", "booking", "বুকিং", "reserve", "কীভাবে", "kivabe", "process", "advance", "payment", "pay", "টাকা দিব", "বিকাশ", "bkash")) {
-    return "Booking খুব সহজ:\n1) নিচের Booking section-এ package, date আর persons বেছে form পূরণ করুন\n2) সঙ্গে সঙ্গে booking ID পাবেন\n3) আমরা 2 working hour-এর মধ্যে call করে confirm করব\n4) মাত্র 30% advance দিলেই seat confirm, বাকি টাকা tour-এর দিনে।";
-  }
-  if (has("cancel", "refund", "বাতিল", "ফেরত")) {
-    return "Tour-এর 7+ দিন আগে cancel করলে advance পুরোটা refund. 7 দিনের মধ্যে হলে advance অন্য যেকোনো tour date-এ transfer করা যায় — টাকা নষ্ট হয় না।";
-  }
-  if (has("child", "baby", "বাচ্চা", "শিশু", "family", "পরিবার")) {
-    return "Family tour আমাদের speciality! 5 বছরের নিচে বাচ্চা সম্পূর্ণ free (কোলে), 5–10 বছর বয়সে 40% discount. Child seat লাগলে booking-এর note-এ লিখে দিন।";
-  }
-  if (has("address", "office", "ঠিকানা", "কোথায় অফিস", "location", "savar", "সাভার", "phone", "number", "hotline", "নম্বর", "call", "যোগাযোগ", "contact", "time", "খোলা", "কখন")) {
-    return "আমাদের office: Bank Colony, Savar, Dhaka 1340.\nHotline: " + hotline + " (প্রতিদিন সকাল 8টা – রাত 10টা)\nEmail: hello@meghnatravels.example";
-  }
-  if (has("start", "departure", "রওনা", "কোথা থেকে", "pickup", "ঢাকা থেকে")) {
-    return "বেশিরভাগ tour ঢাকা (সায়েদাবাদ / আরামবাগ) থেকে রওনা হয়। সাভার Bank Colony থেকে pickup চাইলে booking note-এ লিখুন — আমরা ব্যবস্থা করব। Reporting time confirmation-এর পর জানানো হয়।";
-  }
-  if (has("custom", "corporate", "office tour", "group", "honeymoon", "গ্রুপ", "অফিস")) {
-    return "Custom, corporate, study tour আর honeymoon package আমরা বানিয়ে দিই। Contact form-এ date আর group size লিখে পাঠান — এক working day-এর মধ্যে custom plan পাঠিয়ে দেব।";
-  }
-  if (has("thank", "ধন্যবাদ", "thanks", "ok", "আচ্ছা", "ভালো")) {
-    return "ধন্যবাদ! আর কিছু জানতে চাইলে জিজ্ঞেস করুন, অথবা Booking section থেকে সরাসরি seat reserve করুন। শুভ যাত্রা!";
-  }
-  return "দুঃখিত, ঠিক বুঝতে পারিনি। Package-এর নাম (যেমন Sajek, Cox's Bazar), দাম, booking process বা office-এর ঠিকানা সম্পর্কে জিজ্ঞেস করে দেখুন। সরাসরি কথা বলতে hotline: " + hotline;
-};
-MT.chatInit = function () {
-  if (MT._chatReady) return;
-  MT._chatReady = true;
-  var box = document.getElementById("chatMessages");
-  var quick = document.getElementById("chatQuick");
-  function addMsg(text, who) {
-    var div = document.createElement("div");
-    div.className = "chat-msg " + who;
-    div.textContent = text;
-    box.appendChild(div);
-    box.scrollTop = box.scrollHeight;
-    return div;
-  }
-  function ask(text) {
-    addMsg(text, "user");
-    var typing = addMsg("লিখছি...", "bot typing");
-    setTimeout(function () {
-      typing.remove();
-      addMsg(MT.chatAnswer(text), "bot");
-    }, 550);
-  }
-  addMsg("আসসালামু আলাইকুম! আমি Meghna Travels-এর AI Assistant. কোন tour সম্পর্কে জানতে চান?", "bot");
-  ["সব package দেখাও", "Sajek-এর দাম কত?", "কীভাবে booking করব?", "Office কোথায়?"].forEach(function (label) {
-    var b = document.createElement("button");
-    b.type = "button";
-    b.textContent = label;
-    b.addEventListener("click", function () { ask(label); });
-    quick.appendChild(b);
-  });
-  document.getElementById("chatForm").addEventListener("submit", function (e) {
-    e.preventDefault();
-    var input = document.getElementById("chatInput");
-    var text = input.value.trim();
-    if (!text) return;
-    input.value = "";
-    ask(text);
-  });
-};
-
-/* ---------- apply admin settings (announcement + hotline) ---------- */
-document.addEventListener("DOMContentLoaded", function () {
-  var s = MT.store.get("meghna_settings", {});
-  if (s.announcement) document.getElementById("announcement").textContent = s.announcement;
-  if (s.hotline) {
-    document.getElementById("hotlineText").textContent = s.hotline;
-    document.getElementById("contactHotline").textContent = s.hotline + " (8am–10pm)";
-    document.getElementById("footerHotline").textContent = s.hotline;
-  }
-});
-
-/* ---------- accessibility: close mobile menu with Escape ---------- */
-document.addEventListener("keydown", function (e) {
-  if (e.key !== "Escape") return;
-  var nav = document.getElementById("mainNav");
-  if (nav && nav.classList.contains("open")) {
-    nav.classList.remove("open");
-    document.getElementById("menuBtn").setAttribute("aria-expanded", "false");
-    document.getElementById("menuBtn").focus();
-  }
-  var panel = document.getElementById("chatPanel");
-  if (panel && !panel.hidden) {
-    panel.hidden = true;
-    document.getElementById("chatFab").setAttribute("aria-expanded", "false");
-  }
-});
-
-/* ---------- scroll reveal animation ---------- */
-document.addEventListener("DOMContentLoaded", function () {
-  var items = document.querySelectorAll(".reveal:not(.in)");
-  if (!("IntersectionObserver" in window)) {
-    items.forEach(function (el) { el.classList.add("in"); });
-    return;
-  }
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("in");
-        io.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
-  items.forEach(function (el) { io.observe(el); });
-});
-
-/* ---------- back to top ---------- */
-document.addEventListener("DOMContentLoaded", function () {
-  var btn = document.getElementById("toTop");
-  if (!btn) return;
-  window.addEventListener("scroll", function () { btn.hidden = window.scrollY < 600; }, { passive: true });
-  btn.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
-});
-
-/* ---------- favourite packages ---------- */
-MT.favourites = function () { return MT.store.get("meghna_favourites", []); };
-document.addEventListener("click", function (e) {
-  var btn = e.target.closest ? e.target.closest("[data-fav]") : null;
-  if (!btn) return;
-  var id = btn.getAttribute("data-fav");
-  var favs = MT.favourites();
-  var i = favs.indexOf(id);
-  if (i === -1) favs.push(id); else favs.splice(i, 1);
-  MT.store.set("meghna_favourites", favs);
-  btn.textContent = i === -1 ? "\u2764" : "\u2661";
-  btn.setAttribute("aria-pressed", i === -1 ? "true" : "false");
-});
-
-/* ---------- newsletter signup ---------- */
-document.addEventListener("DOMContentLoaded", function () {
-  var form = document.getElementById("newsletterForm");
-  if (!form) return;
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    var email = document.getElementById("nlEmail").value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { document.getElementById("nlEmail").focus(); return; }
-    var list = MT.store.get("meghna_newsletter", []);
-    if (list.indexOf(email) === -1) list.push(email);
-    MT.store.set("meghna_newsletter", list);
-    document.getElementById("newsletterOk").hidden = false;
-    form.reset();
   });
 });
