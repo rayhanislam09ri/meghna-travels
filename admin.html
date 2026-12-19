@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel — Meghna Travels</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#083f42">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%23083f42'/%3E%3Cpath d='M24 7l3 9.6L37 20l-10 3.4L24 33l-3-9.6L11 20l10-3.4z' fill='%23e9a23b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<!-- ===== Login ===== -->
+<main class="login-wrap" id="loginView">
+  <form class="login-card" id="loginForm">
+    <span class="login-mark" aria-hidden="true">
+      <svg viewBox="0 0 48 48"><path d="M4 34c6-3 10-3 16 0s10 3 16 0 6-2 8-1v9H4z" fill="currentColor" opacity=".35"/><path d="M24 4l3.2 10.4L38 18l-10.8 3.6L24 32l-3.2-10.4L10 18l10.8-3.6z" fill="currentColor"/></svg>
+    </span>
+    <h1>Meghna Travels</h1>
+    <p class="login-sub">Admin Panel — sign in to manage packages, bookings and messages.</p>
+    <label class="field"><span>Admin password</span>
+      <input type="password" id="loginPassword" placeholder="Enter password" autocomplete="current-password" required>
+    </label>
+    <p class="form-error" id="loginError" role="alert" hidden>Wrong password. Please try again.</p>
+    <button class="btn btn-primary btn-block" type="submit">Sign In</button>
+    <p class="login-hint">Demo password: <code>admin123</code></p>
+    <a class="back-link" href="index.html">&larr; Back to website</a>
+  </form>
+</main>
+
+<!-- ===== Dashboard shell ===== -->
+<div class="admin-shell" id="adminView" hidden>
+  <aside class="sidebar">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M4 34c6-3 10-3 16 0s10 3 16 0 6-2 8-1v9H4z" fill="currentColor" opacity=".35"/><path d="M24 4l3.2 10.4L38 18l-10.8 3.6L24 32l-3.2-10.4L10 18l10.8-3.6z" fill="currentColor"/></svg></span>
+      <span class="brand-text">Meghna<em>Travels</em></span>
+    </a>
+    <nav class="side-nav" aria-label="Admin sections">
+      <button type="button" data-tab="dashboard" class="active">Dashboard</button>
+      <button type="button" data-tab="packages">Packages</button>
+      <button type="button" data-tab="bookings">Bookings <span class="nav-badge" id="bookingBadge" hidden></span></button>
+      <button type="button" data-tab="inbox">Inbox <span class="nav-badge" id="inboxBadge" hidden></span></button>
+      <button type="button" data-tab="settings">Settings</button>
+    </nav>
+    <div class="side-foot">
+      <a class="btn btn-ghost btn-sm btn-block" href="index.html">View Website</a>
+      <button class="btn btn-danger btn-sm btn-block" type="button" id="logoutBtn">Log Out</button>
+    </div>
+  </aside>
+
+  <main class="admin-main">
+    <header class="admin-top">
+      <h2 id="adminTitle">Dashboard</h2>
+      <p class="admin-date" id="adminDate"></p>
+    </header>
+    <section class="panel" id="panel-dashboard">
+      <div class="stat-grid">
+        <article class="stat-card"><span class="stat-label">Tour Packages</span><strong id="statPackages">0</strong><small>Live on website</small></article>
+        <article class="stat-card"><span class="stat-label">Total Bookings</span><strong id="statBookings">0</strong><small id="statPending">0 pending</small></article>
+        <article class="stat-card"><span class="stat-label">Booking Value</span><strong id="statRevenue">৳0</strong><small>Confirmed + pending</small></article>
+        <article class="stat-card"><span class="stat-label">Unread Messages</span><strong id="statMessages">0</strong><small>From contact form</small></article>
+      </div>
+      <div class="card">
+        <h3>Latest Bookings</h3>
+        <div id="latestBookings"></div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-bookings" hidden>
+      <div class="card">
+        <h3>All Bookings</h3>
+        <div id="bookingList"></div>
+      </div>
+    </section>
+    <section class="panel" id="panel-packages" hidden>
+      <div class="card">
+        <h3 id="pkgFormTitle">Add New Package</h3>
+        <form id="pkgForm">
+          <input type="hidden" id="pId">
+          <div class="form-grid">
+            <label class="field"><span>Package name *</span><input id="pName" required placeholder="e.g. Cox's Bazar Sea Escape"></label>
+            <label class="field"><span>Place *</span><input id="pPlace" required placeholder="e.g. Cox's Bazar"></label>
+            <label class="field"><span>Type</span>
+              <select id="pType"><option value="beach">Beach</option><option value="hill">Hill</option><option value="island">Island</option><option value="forest">Forest &amp; Tea</option></select>
+            </label>
+            <label class="field"><span>Badge (optional)</span><input id="pBadge" placeholder="Best Seller"></label>
+            <label class="field"><span>Days *</span><input id="pDays" type="number" min="1" max="15" value="3" required></label>
+            <label class="field"><span>Nights *</span><input id="pNights" type="number" min="0" max="14" value="2" required></label>
+            <label class="field"><span>Price per person (৳) *</span><input id="pPrice" type="number" min="1" required placeholder="8499"></label>
+            <label class="field"><span>Old price (৳)</span><input id="pOldPrice" type="number" min="0" placeholder="10500"></label>
+          </div>
+          <label class="field"><span>Description *</span><textarea id="pDesc" rows="2" required></textarea></label>
+          <label class="field"><span>Included (comma separated)</span><input id="pIncludes" placeholder="AC bus, Hotel, Meals, Guide"></label>
+          <div class="form-actions">
+            <button class="btn btn-teal" type="submit" id="pkgSubmit">Add Package</button>
+            <button class="btn btn-ghost" type="button" id="pkgCancel" hidden>Cancel Edit</button>
+          </div>
+          <p class="save-note" id="pkgSaved" hidden>Saved — the website now shows the updated packages.</p>
+        </form>
+      </div>
+      <div class="card">
+        <h3>Current Packages</h3>
+        <div id="adminPkgList"></div>
+      </div>
+    </section>
+    <section class="panel" id="panel-inbox" hidden>
+      <div class="card">
+        <h3>Contact Messages</h3>
+        <div id="inboxList"></div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-settings" hidden>
+      <div class="card">
+        <h3>Website Settings</h3>
+        <form id="settingsForm">
+          <label class="field"><span>Announcement bar text</span>
+            <input id="sAnnouncement" placeholder="Winter offer: Sajek packages from ৳6,499">
+          </label>
+          <label class="field"><span>Hotline number</span>
+            <input id="sHotline" placeholder="+880 1700-000000">
+          </label>
+          <button class="btn btn-teal" type="submit">Save Settings</button>
+          <p class="save-note" id="settingsSaved" hidden>Settings saved — refresh the website to see them.</p>
+        </form>
+      </div>
+      <div class="card">
+        <h3>Demo Data</h3>
+        <p class="muted-note">Reset packages, bookings, messages and settings back to the original demo state.</p>
+        <button class="btn btn-danger" type="button" id="resetDemo">Reset All Demo Data</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
