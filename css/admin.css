@@ -129,3 +129,6 @@ tr:hover td{background:var(--cream)}
   .stat-grid{grid-template-columns:1fr}
   .side-nav{grid-template-columns:repeat(2,1fr)}
 }
+
+.panel-tools{margin:0 0 14px}
+.panel-tools input{width:100%;max-width:460px;padding:11px 14px;border:1px solid #d8cfba;border-radius:10px;font:inherit}

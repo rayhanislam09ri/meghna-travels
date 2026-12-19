@@ -99,7 +99,11 @@
     }, 0));
     $("#statMessages").textContent = unread;
     $("#latestBookings").innerHTML = bookingRows(bookings.slice(0, 5), true);
-    $("#bookingList").innerHTML = bookingRows(bookings, false);
+    var q = (($("#bookingSearch") || {}).value || "").trim().toLowerCase();
+    var shown = q ? bookings.filter(function (b) {
+      return (b.id + " " + b.packageName + " " + b.name + " " + b.phone + " " + (b.status || "")).toLowerCase().indexOf(q) !== -1;
+    }) : bookings;
+    $("#bookingList").innerHTML = bookingRows(shown, false);
     var bb = $("#bookingBadge"), ib = $("#inboxBadge");
     bb.hidden = pending === 0; bb.textContent = pending;
     ib.hidden = unread === 0; ib.textContent = unread;
@@ -270,3 +274,9 @@
     });
   });
 })();
+
+/* ---------- booking search ---------- */
+document.addEventListener("DOMContentLoaded", function () {
+  var s = document.getElementById("bookingSearch");
+  if (s) s.addEventListener("input", function () { if (window.AD && AD.renderDashboard) AD.renderDashboard(); });
+});
