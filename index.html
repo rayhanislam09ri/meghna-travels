@@ -184,6 +184,48 @@
     </div>
   </div>
 </div>
+<section class="section section-sand" id="booking">
+  <div class="wrap booking-grid">
+    <div class="booking-copy reveal">
+      <span class="eyebrow">Online Booking</span>
+      <h2>Book in two minutes,<br>pay a small advance</h2>
+      <p>Fill the form and get an instant booking ID. Our team calls you within 2 working hours to confirm seats, then you pay only 30% advance — the rest on tour day.</p>
+      <ol class="steps">
+        <li><strong>1. Choose package &amp; date</strong><span>Pick any package and your travel date.</span></li>
+        <li><strong>2. Get booking ID</strong><span>Instant ID on screen — save or screenshot it.</span></li>
+        <li><strong>3. Confirmation call</strong><span>We confirm seats and advance payment details.</span></li>
+        <li><strong>4. Travel happy</strong><span>Meet at the departure point; we handle the rest.</span></li>
+      </ol>
+    </div>
+    <form class="booking-card reveal" id="bookingForm" novalidate>
+      <h3>Reserve your seats</h3>
+      <label class="field"><span>Tour package *</span>
+        <select id="bPackage" required></select>
+      </label>
+      <div class="field-row">
+        <label class="field"><span>Travel date *</span>
+          <input type="date" id="bDate" required>
+        </label>
+        <label class="field"><span>Persons *</span>
+          <input type="number" id="bPersons" min="1" max="50" value="2" required>
+        </label>
+      </div>
+      <label class="field"><span>Your name *</span>
+        <input type="text" id="bName" placeholder="e.g. Rahim Uddin" autocomplete="name" required>
+      </label>
+      <label class="field"><span>Mobile number *</span>
+        <input type="tel" id="bPhone" placeholder="01XXXXXXXXX" autocomplete="tel" required>
+      </label>
+      <label class="field"><span>Note (optional)</span>
+        <textarea id="bNote" rows="2" placeholder="Child seat, vegetarian food, pickup from Savar..."></textarea>
+      </label>
+      <div class="booking-total" id="bookingTotal" aria-live="polite"></div>
+      <p class="form-error" id="bookingError" role="alert" hidden></p>
+      <button class="btn btn-primary btn-block" type="submit">Confirm Booking Request</button>
+      <div class="booking-success" id="bookingSuccess" hidden></div>
+    </form>
+  </div>
+</section>
 <!-- SECTIONS -->
 </main>
 

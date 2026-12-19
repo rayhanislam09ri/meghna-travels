@@ -212,3 +212,74 @@ document.addEventListener("DOMContentLoaded", function () {
     if (e.key === "Escape" && !document.getElementById("pkgModal").hidden) MT.closePackage();
   });
 });
+
+/* ---------- online booking ---------- */
+MT.fillBookingPackages = function (selectedId) {
+  var sel = document.getElementById("bPackage");
+  sel.innerHTML = MT.packages().map(function (p) {
+    return '<option value="' + MT.esc(p.id) + '">' + MT.esc(p.name) + " — " + MT.money(p.price) + "/person</option>";
+  }).join("");
+  if (selectedId) sel.value = selectedId;
+  MT.updateBookingTotal();
+};
+MT.selectedPackage = function () {
+  var id = document.getElementById("bPackage").value;
+  return MT.packages().filter(function (p) { return p.id === id; })[0];
+};
+MT.updateBookingTotal = function () {
+  var p = MT.selectedPackage();
+  var persons = Math.max(1, Number(document.getElementById("bPersons").value || 1));
+  if (!p) return;
+  document.getElementById("bookingTotal").innerHTML =
+    "Total for " + persons + (persons === 1 ? " person" : " persons") + ": <strong>" +
+    MT.money(p.price * persons) + "</strong> · Advance (30%): " + MT.money(Math.round(p.price * persons * 0.3));
+};
+document.addEventListener("DOMContentLoaded", function () {
+  var dateEl = document.getElementById("bDate");
+  dateEl.min = new Date().toISOString().slice(0, 10);
+  MT.fillBookingPackages();
+  ["bPackage", "bPersons"].forEach(function (id) {
+    document.getElementById(id).addEventListener("input", MT.updateBookingTotal);
+    document.getElementById(id).addEventListener("change", MT.updateBookingTotal);
+  });
+  document.getElementById("modalBook").addEventListener("click", function () {
+    if (MT.currentPackage) MT.fillBookingPackages(MT.currentPackage.id);
+    MT.closePackage();
+    document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
+  });
+  document.getElementById("bookingForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var p = MT.selectedPackage();
+    var name = document.getElementById("bName").value.trim();
+    var phone = document.getElementById("bPhone").value.trim();
+    var date = dateEl.value;
+    var persons = Number(document.getElementById("bPersons").value);
+    var err = document.getElementById("bookingError");
+    var success = document.getElementById("bookingSuccess");
+    function fail(msg) { err.textContent = msg; err.hidden = false; success.hidden = true; }
+    if (!p) return fail("Please choose a tour package.");
+    if (!date) return fail("Please choose your travel date.");
+    if (date < dateEl.min) return fail("Travel date cannot be in the past.");
+    if (!persons || persons < 1 || persons > 50) return fail("Persons must be between 1 and 50.");
+    if (name.length < 3) return fail("Please write your full name.");
+    if (!/^01[3-9]\d{8}$/.test(phone.replace(/[\s-]/g, ""))) return fail("Please write a valid Bangladeshi mobile number (01XXXXXXXXX).");
+    err.hidden = true;
+    var booking = {
+      id: "MT-" + Date.now().toString(36).toUpperCase().slice(-6),
+      packageId: p.id, packageName: p.name, date: date, persons: persons,
+      name: name, phone: phone,
+      note: document.getElementById("bNote").value.trim(),
+      total: p.price * persons, status: "Pending",
+      createdAt: new Date().toISOString()
+    };
+    var all = MT.store.get("meghna_bookings", []);
+    all.unshift(booking);
+    MT.store.set("meghna_bookings", all);
+    success.innerHTML = "<strong>Booking request received!</strong><br>Your booking ID: <strong>" +
+      booking.id + "</strong><br>" + MT.esc(p.name) + " · " + date + " · " + persons +
+      " persons · Total " + MT.money(booking.total) +
+      "<br>We will call " + MT.esc(phone) + " within 2 working hours to confirm.";
+    success.hidden = false;
+    success.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+});

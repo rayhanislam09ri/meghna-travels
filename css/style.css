@@ -202,3 +202,23 @@ input,select,textarea{font-family:inherit;font-size:1rem}
 .modal-includes li{background:var(--sand);border:1px solid var(--line-soft);border-radius:999px;padding:.32rem .85rem;font-size:.88rem;font-weight:500;color:var(--teal-deep)}
 .modal-foot{display:flex;align-items:center;justify-content:space-between;gap:1rem;border-top:1px dashed var(--line);margin-top:1.5rem;padding-top:1.1rem;flex-wrap:wrap}
 body.modal-open{overflow:hidden}
+
+/* ---------- booking ---------- */
+.booking-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:3.2rem;align-items:start}
+.booking-copy h2{font-family:var(--font-display);font-size:clamp(1.9rem,3.6vw,2.6rem);color:var(--teal-deep);line-height:1.15;margin:.55rem 0 .8rem}
+.booking-copy>p{color:var(--ink-2);margin-bottom:1.6rem}
+.steps{list-style:none;display:grid;gap:1rem}
+.steps li{background:rgba(255,255,255,.65);border:1px solid var(--line-soft);border-radius:14px;padding:.95rem 1.15rem}
+.steps strong{display:block;color:var(--teal-deep)}
+.steps span{color:var(--muted);font-size:.94rem}
+.booking-card{background:#fff;border:1px solid var(--line-soft);border-radius:24px;padding:1.9rem;box-shadow:var(--shadow)}
+.booking-card h3{font-family:var(--font-display);font-size:1.5rem;color:var(--teal-deep);margin-bottom:1.2rem}
+.field{display:flex;flex-direction:column;gap:.35rem;margin-bottom:1rem}
+.field span{font-size:.85rem;font-weight:700;color:var(--ink-2)}
+.field input,.field select,.field textarea{border:1.5px solid var(--line);border-radius:11px;padding:.68rem .85rem;background:var(--cream);color:var(--ink);width:100%;transition:border-color .2s ease,box-shadow .2s ease}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--teal-bright);box-shadow:0 0 0 4px rgba(20,145,155,.15);background:#fff}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.booking-total{background:var(--sand);border:1px dashed var(--amber);border-radius:12px;padding:.85rem 1rem;font-weight:600;color:var(--teal-deep);margin-bottom:1rem;text-align:center}
+.form-error{background:#fdecea;border:1px solid #f5c6c0;color:var(--bad);border-radius:11px;padding:.7rem 1rem;margin-bottom:1rem;font-weight:500}
+.booking-success{margin-top:1.1rem;background:#e8f6ee;border:1.5px solid #a7dcbc;color:#14532d;border-radius:14px;padding:1.05rem 1.15rem}
+.booking-success strong{font-size:1.12rem}
