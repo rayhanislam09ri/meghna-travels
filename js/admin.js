@@ -280,3 +280,20 @@ document.addEventListener("DOMContentLoaded", function () {
   var s = document.getElementById("bookingSearch");
   if (s) s.addEventListener("input", function () { if (window.AD && AD.renderDashboard) AD.renderDashboard(); });
 });
+
+/* ---------- export bookings as CSV ---------- */
+document.addEventListener("click", function (e) {
+  if (!e.target || e.target.id !== "exportCsv") return;
+  var rows = [["Booking ID","Date","Package","Travel Date","Persons","Guest","Phone","Total BDT","Status"]];
+  (window.AD ? AD.bookings() : []).forEach(function (b) {
+    rows.push([b.id, new Date(b.createdAt).toISOString().slice(0,10), b.packageName, b.date, b.persons, b.name, b.phone, b.total, b.status || "Pending"]);
+  });
+  var csv = rows.map(function (r) {
+    return r.map(function (c) { return '"' + String(c == null ? "" : c).replace(/"/g, '""') + '"'; }).join(",");
+  }).join("\n");
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" }));
+  a.download = "meghna-travels-bookings.csv";
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
