@@ -1,0 +1,100 @@
+/* ============================================================
+   Meghna Travels — design system
+   Editorial river-teal + warm sand, Fraunces display serif
+   ============================================================ */
+:root{
+  --ink:#0b2a2d;
+  --ink-2:#33565a;
+  --muted:#6b8285;
+  --teal:#0e5a5a;
+  --teal-deep:#083f42;
+  --teal-bright:#14919b;
+  --amber:#e9a23b;
+  --amber-deep:#c97f16;
+  --coral:#e0684b;
+  --sand:#f7f0e1;
+  --cream:#fffaf1;
+  --paper:#fffdf8;
+  --line:#e7dcc6;
+  --line-soft:#efe6d2;
+  --ok:#1c7c4d;
+  --bad:#c0392b;
+  --radius:18px;
+  --radius-sm:12px;
+  --shadow-sm:0 2px 10px rgba(11,42,45,.07);
+  --shadow:0 14px 34px -12px rgba(11,42,45,.22);
+  --shadow-lg:0 30px 60px -20px rgba(8,63,66,.35);
+  --font-display:"Fraunces",Georgia,serif;
+  --font-body:"Hind Siliguri","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{font-family:var(--font-body);color:var(--ink);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit;font-size:1rem}
+.wrap{width:min(1180px,92%);margin-inline:auto}
+.skip-link{position:absolute;left:-999px;top:0;background:var(--teal-deep);color:#fff;padding:.6rem 1rem;z-index:200;border-radius:0 0 10px 0}
+.skip-link:focus{left:0}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:6px}
+::selection{background:var(--amber);color:var(--ink)}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border:2px solid transparent;border-radius:999px;padding:.72rem 1.5rem;font-weight:600;font-size:.98rem;transition:transform .18s ease,box-shadow .18s ease,background .18s ease,color .18s ease;white-space:nowrap}
+.btn:active{transform:translateY(1px) scale(.99)}
+.btn-primary{background:linear-gradient(135deg,var(--amber),var(--amber-deep));color:#fff;box-shadow:0 10px 22px -8px rgba(201,127,22,.65)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 28px -8px rgba(201,127,22,.7)}
+.btn-teal{background:var(--teal);color:#fff}
+.btn-teal:hover{background:var(--teal-deep);transform:translateY(-2px)}
+.btn-ghost{background:transparent;border-color:var(--line);color:var(--teal-deep)}
+.btn-ghost:hover{border-color:var(--teal);background:var(--sand)}
+.btn-light{background:#fff;color:var(--teal-deep)}
+.btn-light:hover{transform:translateY(-2px)}
+.btn-sm{padding:.48rem 1.05rem;font-size:.9rem}
+.btn-block{width:100%}
+
+/* ---------- topbar ---------- */
+.topbar{background:var(--teal-deep);color:#dceeed;font-size:.88rem}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.42rem 0}
+.topbar-msg{font-weight:500;letter-spacing:.01em}
+.topbar-phone{display:inline-flex;align-items:center;gap:.4rem;font-weight:600;color:#fff;flex-shrink:0}
+.topbar-phone svg{width:15px;height:15px;fill:var(--amber)}
+.topbar-phone:hover{color:var(--amber)}
+
+/* ---------- header ---------- */
+.site-header{position:sticky;top:0;z-index:90;background:rgba(255,253,248,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line-soft);transition:box-shadow .25s ease}
+.site-header.scrolled{box-shadow:0 10px 30px -14px rgba(11,42,45,.28)}
+.header-in{display:flex;align-items:center;gap:1.4rem;padding:.7rem 0}
+.brand{display:flex;align-items:center;gap:.6rem;flex-shrink:0}
+.brand-mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,var(--teal),var(--teal-deep));color:var(--amber);display:grid;place-items:center;box-shadow:var(--shadow-sm)}
+.brand-mark svg{width:27px;height:27px}
+.brand-text{font-family:var(--font-display);font-size:1.42rem;font-weight:700;color:var(--teal-deep);letter-spacing:.01em;line-height:1}
+.brand-text em{font-style:normal;color:var(--amber-deep);margin-left:.28rem}
+.main-nav{display:flex;gap:1.5rem;margin-left:auto}
+.main-nav a{font-weight:600;color:var(--ink-2);position:relative;padding:.3rem 0}
+.main-nav a::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:0;border-radius:3px;background:var(--amber);transition:width .25s ease}
+.main-nav a:hover{color:var(--teal-deep)}
+.main-nav a:hover::after{width:100%}
+.header-actions{display:flex;align-items:center;gap:.6rem;margin-left:.4rem}
+.menu-btn{display:none;width:44px;height:44px;border:1px solid var(--line);background:#fff;border-radius:12px;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.menu-btn span{display:block;width:20px;height:2.5px;border-radius:3px;background:var(--teal-deep);transition:transform .25s ease,opacity .25s ease}
+.menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+
+/* ---------- section scaffolding ---------- */
+.section{padding:5.2rem 0}
+.section-sand{background:linear-gradient(180deg,var(--sand),var(--cream))}
+.section-head{max-width:680px;margin:0 auto 2.8rem;text-align:center}
+.eyebrow{display:inline-flex;align-items:center;gap:.5rem;text-transform:uppercase;letter-spacing:.16em;font-size:.76rem;font-weight:700;color:var(--amber-deep)}
+.eyebrow::before,.eyebrow::after{content:"";width:26px;height:2px;background:var(--amber);border-radius:2px}
+.section-head h2{font-family:var(--font-display);font-size:clamp(1.9rem,4vw,2.7rem);line-height:1.15;color:var(--teal-deep);margin:.55rem 0 .6rem}
+.section-head p{color:var(--muted);font-size:1.05rem}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  *{animation-duration:.001s!important;transition-duration:.001s!important}
+}
