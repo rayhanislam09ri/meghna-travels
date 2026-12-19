@@ -24,3 +24,107 @@
     });
   });
 })();
+
+/* ---------- package data + catalogue ---------- */
+window.MT = window.MT || {};
+MT.DEFAULT_PACKAGES = [
+  { id:"coxs-bazar", name:"Cox's Bazar Sea Escape", place:"Cox's Bazar", type:"beach", days:3, nights:2, price:8499, oldPrice:10500, rating:4.9, reviews:412, group:"2–40 people", badge:"Best Seller",
+    desc:"Sunrise at Laboni beach, Himchari hills, Inani coral beach and a sunset cruise — with a sea-view hotel on Kolatoli road.",
+    includes:["AC bus Dhaka–Cox's Bazar","2 nights sea-view hotel","6 meals","Himchari + Inani tour","Local guide"],
+    highlights:["Day 1: Arrive, beach evening, seafood dinner","Day 2: Himchari, Inani, Burmese market","Day 3: Sunrise, free time, return bus"],
+    sky:["#f9d976","#f39f5a"], land:"#0e5a5a" },
+  { id:"sajek", name:"Sajek Cloud Valley", place:"Sajek", type:"hill", days:2, nights:1, price:6499, oldPrice:7800, rating:4.8, reviews:356, group:"2–30 people", badge:"Winter Offer",
+    desc:"Wake up above the clouds in a hilltop cottage, ride the famous chander gari and watch the sun set over the Lushai hills.",
+    includes:["Bus + chander gari","1 night hill cottage","4 meals","Konglak hill trek","Guide + entry fees"],
+    highlights:["Day 1: Khagrachari, chander gari to Sajek, sunset point","Day 2: Cloud sunrise, Konglak, return"],
+    sky:["#cfe8d8","#7fb069"], land:"#386641" },
+  { id:"saint-martin", name:"Saint Martin Coral Island", place:"Saint Martin", type:"island", days:3, nights:2, price:9999, oldPrice:12000, rating:4.9, reviews:289, group:"2–36 people", badge:"",
+    desc:"Bangladesh's only coral island — crystal water, Chera Dwip boat trip, beach BBQ and starry nights away from the city.",
+    includes:["Bus + ship ticket","2 nights beach resort","7 meals + BBQ night","Chera Dwip boat","Guide"],
+    highlights:["Day 1: Teknaf ship, island check-in, west beach","Day 2: Chera Dwip, snorkelling point, BBQ","Day 3: Sunrise, return ship + bus"],
+    sky:["#a8dadc","#48cae4"], land:"#0077b6" },
+  { id:"sundarbans", name:"Sundarbans Mangrove Safari", place:"Sundarbans", type:"forest", days:3, nights:2, price:12499, oldPrice:14500, rating:4.8, reviews:198, group:"10–45 people", badge:"Adventure",
+    desc:"Cruise the world's largest mangrove forest — Kotka watch tower, Jamtola beach, deer and crocodile spotting with forest guards.",
+    includes:["Launch cabin (shared)","All meals on board","Forest permission + guards","Kotka + Kochikhali tour","Guide"],
+    highlights:["Day 1: Khulna boarding, cruise to Kochikhali","Day 2: Kotka, Jamtola beach, canal safari","Day 3: Harbaria, return to Khulna"],
+    sky:["#d8f3dc","#40916c"], land:"#1b4332" },
+  { id:"sylhet", name:"Sylhet Jaflong & Ratargul", place:"Sylhet", type:"forest", days:2, nights:1, price:5999, oldPrice:7200, rating:4.7, reviews:264, group:"2–40 people", badge:"",
+    desc:"Stone-clear rivers of Jaflong, the swamp forest of Ratargul by boat, Lalakhal blue water and seven-colour tea.",
+    includes:["AC bus / train option","1 night hotel","4 meals","Boat rides","Guide + entries"],
+    highlights:["Day 1: Ratargul boat, Lalakhal, tea garden","Day 2: Jaflong, Tamabil, return"],
+    sky:["#fef9c3","#a3b18a"], land:"#588157" },
+  { id:"rangamati", name:"Rangamati Kaptai Lake", place:"Rangamati", type:"hill", days:2, nights:1, price:5499, oldPrice:6600, rating:4.7, reviews:176, group:"2–32 people", badge:"",
+    desc:"Boat across emerald Kaptai Lake to Shuvolong waterfall, hanging bridge and tribal weaving villages.",
+    includes:["AC bus","1 night lake-view hotel","4 meals","Lake boat tour","Guide"],
+    highlights:["Day 1: Hanging bridge, lake cruise, Shuvolong","Day 2: Rajban Bihar, weaving village, return"],
+    sky:["#bae6fd","#38bdf8"], land:"#0369a1" },
+  { id:"bandarban", name:"Bandarban Nilgiri Heights", place:"Bandarban", type:"hill", days:3, nights:2, price:10499, oldPrice:12800, rating:4.9, reviews:231, group:"2–28 people", badge:"Premium",
+    desc:"Nilgiri's sea of clouds, Nilachal, Meghla and the golden temple — the best of Bandarban at a relaxed family pace.",
+    includes:["AC bus + jeep","2 nights hotel","7 meals","All entry fees","Guide"],
+    highlights:["Day 1: Nilachal, Meghla, golden temple","Day 2: Nilgiri sunrise, Chimbuk","Day 3: Sangu river, return"],
+    sky:["#e0c3fc","#8e7cc3"], land:"#3d348b" },
+  { id:"kuakata", name:"Kuakata Sunrise–Sunset", place:"Kuakata", type:"beach", days:2, nights:1, price:4999, oldPrice:6000, rating:4.6, reviews:143, group:"2–40 people", badge:"Budget Pick",
+    desc:"The daughter of the sea — watch sunrise and sunset from the same beach, visit Fatrar Char and the Rakhine village.",
+    includes:["AC bus","1 night hotel","4 meals","Fatrar Char boat","Guide"],
+    highlights:["Day 1: Beach sunset, Rakhine village","Day 2: Sunrise, Fatrar Char, return"],
+    sky:["#fde68a","#f59e0b"], land:"#0f766e" },
+  { id:"sreemangal", name:"Sreemangal Tea Country", place:"Sylhet", type:"forest", days:2, nights:1, price:5799, oldPrice:6900, rating:4.8, reviews:205, group:"2–36 people", badge:"",
+    desc:"Endless tea gardens, Lawachara rainforest, Madhabpur Lake and the famous seven-layer tea — slow, green and peaceful.",
+    includes:["Train / AC bus","1 night eco resort","4 meals","Lawachara guide","Entries"],
+    highlights:["Day 1: Tea gardens, Madhabpur Lake","Day 2: Lawachara forest, seven-layer tea, return"],
+    sky:["#dcfce7","#86efac"], land:"#166534" }
+];
+MT.store = {
+  get: function (key, fallback) {
+    try { var v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }
+    catch (e) { return fallback; }
+  },
+  set: function (key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+  }
+};
+MT.packages = function () {
+  var saved = MT.store.get("meghna_packages", null);
+  return (saved && saved.length) ? saved : MT.DEFAULT_PACKAGES.slice();
+};
+MT.money = function (n) { return "৳" + Number(n || 0).toLocaleString("en-IN"); };
+MT.esc = function (s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+};
+MT.artwork = function (pkg) {
+  var sky = pkg.sky || ["#f9d976", "#f39f5a"], land = pkg.land || "#0e5a5a";
+  var id = "g" + pkg.id.replace(/[^a-z0-9]/gi, "");
+  return '<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+    '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1">' +
+    '<stop offset="0" stop-color="' + sky[0] + '"/><stop offset="1" stop-color="' + sky[1] + '"/></linearGradient></defs>' +
+    '<rect width="400" height="200" fill="url(#' + id + ')"/>' +
+    '<circle cx="322" cy="46" r="24" fill="#fff7e0" opacity=".95"/>' +
+    '<circle cx="322" cy="46" r="40" fill="#fff7e0" opacity=".25"/>' +
+    '<path d="M0 138 L90 84 L170 128 L250 70 L340 130 L400 96 L400 200 L0 200Z" fill="' + land + '" opacity=".55"/>' +
+    '<path d="M0 162 L110 116 L210 156 L310 108 L400 150 L400 200 L0 200Z" fill="' + land + '"/>' +
+    '<path d="M0 182 Q50 170 100 182 T200 182 T300 182 T400 182" fill="none" stroke="#ffffff" stroke-width="2.5" opacity=".5"/></svg>';
+};
+MT.renderPackages = function (list) {
+  var grid = document.getElementById("pkgGrid");
+  var empty = document.getElementById("pkgEmpty");
+  if (!grid) return;
+  empty.hidden = list.length > 0;
+  grid.innerHTML = list.map(function (p) {
+    return '<article class="pkg-card reveal in">' +
+      '<div class="pkg-art">' + MT.artwork(p) +
+        (p.badge ? '<span class="pkg-badge">' + MT.esc(p.badge) + "</span>" : "") +
+        '<span class="pkg-days">' + p.days + " Days / " + p.nights + " Nights</span></div>" +
+      '<div class="pkg-body">' +
+        '<span class="pkg-place">' + MT.esc(p.place) + "</span>" +
+        '<h3 class="pkg-name">' + MT.esc(p.name) + "</h3>" +
+        '<p class="pkg-desc">' + MT.esc(p.desc) + "</p>" +
+        '<div class="pkg-meta"><span class="pkg-rating">★ ' + Number(p.rating).toFixed(1) + "</span><span>" + p.reviews + ' reviews</span><span>' + MT.esc(p.group) + "</span></div>" +
+        '<div class="pkg-foot"><div class="pkg-price"><small>Per person</small><strong>' + MT.money(p.price) + "</strong>" +
+          (p.oldPrice ? "<s>" + MT.money(p.oldPrice) + "</s>" : "") + "</div>" +
+          '<button class="btn btn-teal btn-sm" type="button" data-details="' + MT.esc(p.id) + '">View Details</button></div>' +
+      "</div></article>";
+  }).join("");
+};
+document.addEventListener("DOMContentLoaded", function () { MT.renderPackages(MT.packages()); });

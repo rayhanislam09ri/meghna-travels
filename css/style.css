@@ -152,3 +152,25 @@ input,select,textarea{font-family:inherit;font-size:1rem}
 .ico-clock{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm4.2 14.2L11 13V7h1.5v5.2l4.5 2.7z' fill='%2314919b'/%3E%3C/svg%3E")}
 .why-card h3{font-family:var(--font-display);color:var(--teal-deep);font-size:1.18rem;margin-bottom:.35rem}
 .why-card p{color:var(--muted);font-size:.95rem}
+
+/* ---------- packages ---------- */
+.pkg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.pkg-card{background:#fff;border:1px solid var(--line-soft);border-radius:22px;overflow:hidden;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;transition:transform .28s ease,box-shadow .28s ease}
+.pkg-card:hover{transform:translateY(-7px);box-shadow:var(--shadow-lg)}
+.pkg-art{position:relative;height:178px;overflow:hidden}
+.pkg-art svg{width:100%;height:100%;transition:transform .6s ease}
+.pkg-card:hover .pkg-art svg{transform:scale(1.07)}
+.pkg-badge{position:absolute;top:.85rem;left:.85rem;background:var(--coral);color:#fff;font-size:.78rem;font-weight:700;padding:.28rem .7rem;border-radius:999px;box-shadow:var(--shadow-sm)}
+.pkg-days{position:absolute;bottom:.85rem;right:.85rem;background:rgba(8,63,66,.82);color:#fff;font-size:.8rem;font-weight:600;padding:.3rem .75rem;border-radius:999px;backdrop-filter:blur(4px)}
+.pkg-body{padding:1.25rem 1.35rem 1.4rem;display:flex;flex-direction:column;gap:.45rem;flex:1}
+.pkg-place{font-size:.82rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--amber-deep)}
+.pkg-name{font-family:var(--font-display);font-size:1.32rem;line-height:1.25;color:var(--teal-deep)}
+.pkg-desc{color:var(--muted);font-size:.95rem;flex:1}
+.pkg-meta{display:flex;align-items:center;gap:1rem;font-size:.88rem;color:var(--ink-2);font-weight:500}
+.pkg-rating{color:var(--amber-deep);font-weight:700}
+.pkg-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:.8rem;border-top:1px dashed var(--line);padding-top:.95rem;margin-top:.35rem}
+.pkg-price{line-height:1.15}
+.pkg-price small{display:block;color:var(--muted);font-size:.78rem}
+.pkg-price strong{font-family:var(--font-display);font-size:1.45rem;color:var(--teal-deep)}
+.pkg-price s{color:var(--muted);font-size:.9rem;margin-left:.35rem}
+.empty-state{text-align:center;color:var(--muted);background:var(--sand);border:1px dashed var(--line);border-radius:var(--radius);padding:2.4rem 1rem;font-size:1.02rem}
