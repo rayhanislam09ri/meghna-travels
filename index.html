@@ -124,7 +124,42 @@
       <h2>Ready-made trips, honest prices</h2>
       <p>Every package includes transport from Dhaka, hotel, guide and the meals listed. Price is per person.</p>
     </div>
-    <!-- FILTERS -->
+    <form class="filter-bar reveal" id="filterBar" role="search">
+      <label class="filter-field filter-search">
+        <span>Search destination</span>
+        <input type="search" id="fSearch" placeholder="Cox's Bazar, Sajek, tea..." autocomplete="off">
+      </label>
+      <label class="filter-field">
+        <span>Type</span>
+        <select id="fType">
+          <option value="">All types</option>
+          <option value="beach">Beach</option>
+          <option value="hill">Hill</option>
+          <option value="island">Island</option>
+          <option value="forest">Forest &amp; Tea</option>
+        </select>
+      </label>
+      <label class="filter-field">
+        <span>Budget (per person)</span>
+        <select id="fBudget">
+          <option value="">Any budget</option>
+          <option value="6000">Up to ৳6,000</option>
+          <option value="9000">Up to ৳9,000</option>
+          <option value="11000">Up to ৳11,000</option>
+        </select>
+      </label>
+      <label class="filter-field">
+        <span>Sort by</span>
+        <select id="fSort">
+          <option value="popular">Most popular</option>
+          <option value="low">Price: low to high</option>
+          <option value="high">Price: high to low</option>
+          <option value="days">Duration</option>
+        </select>
+      </label>
+      <button class="btn btn-ghost" type="button" id="fClear">Clear</button>
+    </form>
+    <p class="result-count" id="resultCount" aria-live="polite"></p>
     <div class="pkg-grid" id="pkgGrid" aria-live="polite"></div>
     <p class="empty-state" id="pkgEmpty" hidden>No package matches your search. Try a different destination or clear the filters.</p>
   </div>

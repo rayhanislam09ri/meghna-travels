@@ -128,3 +128,47 @@ MT.renderPackages = function (list) {
   }).join("");
 };
 document.addEventListener("DOMContentLoaded", function () { MT.renderPackages(MT.packages()); });
+
+/* ---------- search / filter / sort ---------- */
+MT.applyFilters = function () {
+  var q = (document.getElementById("fSearch").value || "").trim().toLowerCase();
+  var type = document.getElementById("fType").value;
+  var budget = Number(document.getElementById("fBudget").value || 0);
+  var sort = document.getElementById("fSort").value;
+  var list = MT.packages().filter(function (p) {
+    var hay = (p.name + " " + p.place + " " + p.desc + " " + p.type).toLowerCase();
+    return (!q || hay.indexOf(q) !== -1) &&
+           (!type || p.type === type) &&
+           (!budget || p.price <= budget);
+  });
+  if (sort === "low") list.sort(function (a, b) { return a.price - b.price; });
+  else if (sort === "high") list.sort(function (a, b) { return b.price - a.price; });
+  else if (sort === "days") list.sort(function (a, b) { return b.days - a.days; });
+  else list.sort(function (a, b) { return b.reviews - a.reviews; });
+  MT.renderPackages(list);
+  document.getElementById("resultCount").textContent =
+    list.length + (list.length === 1 ? " package" : " packages") + " found";
+};
+document.addEventListener("DOMContentLoaded", function () {
+  ["fSearch", "fType", "fBudget", "fSort"].forEach(function (id) {
+    var el = document.getElementById(id);
+    el.addEventListener("input", MT.applyFilters);
+    el.addEventListener("change", MT.applyFilters);
+  });
+  document.getElementById("fClear").addEventListener("click", function () {
+    document.getElementById("fSearch").value = "";
+    document.getElementById("fType").value = "";
+    document.getElementById("fBudget").value = "";
+    document.getElementById("fSort").value = "popular";
+    MT.applyFilters();
+  });
+  document.getElementById("filterBar").addEventListener("submit", function (e) { e.preventDefault(); });
+  /* destination cards jump into a filtered catalogue */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-dest]"), function (card) {
+    card.addEventListener("click", function () {
+      document.getElementById("fSearch").value = card.getAttribute("data-dest");
+      MT.applyFilters();
+    });
+  });
+  MT.applyFilters();
+});

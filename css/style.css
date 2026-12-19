@@ -174,3 +174,11 @@ input,select,textarea{font-family:inherit;font-size:1rem}
 .pkg-price strong{font-family:var(--font-display);font-size:1.45rem;color:var(--teal-deep)}
 .pkg-price s{color:var(--muted);font-size:.9rem;margin-left:.35rem}
 .empty-state{text-align:center;color:var(--muted);background:var(--sand);border:1px dashed var(--line);border-radius:var(--radius);padding:2.4rem 1rem;font-size:1.02rem}
+
+/* ---------- filter bar ---------- */
+.filter-bar{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:.9rem;align-items:end;background:#fff;border:1px solid var(--line-soft);border-radius:var(--radius);padding:1.1rem 1.2rem;box-shadow:var(--shadow-sm);margin-bottom:.7rem}
+.filter-field{display:flex;flex-direction:column;gap:.35rem}
+.filter-field span{font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.filter-field input,.filter-field select{border:1.5px solid var(--line);border-radius:11px;padding:.62rem .8rem;background:var(--cream);color:var(--ink);width:100%;transition:border-color .2s ease,box-shadow .2s ease}
+.filter-field input:focus,.filter-field select:focus{outline:none;border-color:var(--teal-bright);box-shadow:0 0 0 4px rgba(20,145,155,.15);background:#fff}
+.result-count{color:var(--muted);font-size:.92rem;margin-bottom:1.2rem;font-weight:500}
